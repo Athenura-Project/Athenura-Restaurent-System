@@ -44,8 +44,6 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const mapUser = (u: any): AppUser => {
-  console.log("Mapping user data:", u);
-  console.log("User addresses:", u.addresses);
 
   return {
     id: u._id || u.id,
@@ -73,7 +71,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const refreshUser = useCallback(async () => {
     try {
       const res = await authApi.me();
-      console.log("Fetch user response:", res);
 
       const raw = res.data?.data ?? res.data;
       if (raw) {
@@ -152,17 +149,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     phoneNumber?: string;
   }) => {
     try {
-      console.log("Updating profile with data:", data);
 
       const res = await authApi.updateProfile({
         fullName: data.fullName,
         phoneNumber: data.phoneNumber
       });
 
-      console.log("Update profile response:", res);
 
       const raw = res.data?.data ?? res.data;
-      console.log("Processed response data:", raw);
 
       if (raw) {
         if (raw.user) {
@@ -190,7 +184,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const updateAvatar = useCallback(async (file: File) => {
     try {
-      console.log("Uploading avatar:", file.name);
 
       if (!file.type.startsWith('image/')) {
         throw new Error("Please select an image file");
@@ -206,7 +199,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const res = await authApi.updateAvatar(formData);
       const raw = res.data?.data ?? res.data;
 
-      console.log("Update avatar response:", res);
 
       if (raw) {
         if (raw.user) {
@@ -234,7 +226,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addAddress = useCallback(async (payload: { addressLine: string; place: string; pinCode: string; label?: string }) => {
     try {
-      console.log("Adding address:", payload);
       const res = await authApi.addAddress(payload);
       const raw = res.data?.data ?? res.data;
 

@@ -27,9 +27,6 @@ import { toast } from "sonner";
 
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    console.log("user", user);
-    console.log("user.addresses", user?.addresses);
-    console.log("primaryAddress", user?.addresses?.find((a) => a.isDefault));
 
     useEffect(() => {
       if (user) {
@@ -85,7 +82,6 @@ import { toast } from "sonner";
 
       setLoading({ ...loading, profile: true });
       try {
-        console.log(profileForm)
         await updateProfile({
           fullName: profileForm.name,
           phoneNumber: profileForm.phone

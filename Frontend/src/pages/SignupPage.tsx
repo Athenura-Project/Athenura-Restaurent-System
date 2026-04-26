@@ -344,7 +344,7 @@ const SignupPage = () => {
                 <input
                   id="signup-phone"
                   type="tel"
-                  placeholder="9876543210"
+                  placeholder="+91 98350 51934"
                   value={form.phoneNumber}
                   onChange={(e) => set("phoneNumber", e.target.value)}
                   className={`w-full pl-10 pr-4 py-2.5 rounded-xl border font-body text-sm bg-background focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all ${

@@ -69,7 +69,6 @@ const createHomeDeliveryOrder = asyncHandler(async (req, res) => {
 });
 
 const createTableOrder = asyncHandler(async (req, res) => {
-  console.log("req.body = ", req.body);
 
   const {
     noOfGuest,
@@ -141,9 +140,7 @@ const createTableOrder = asyncHandler(async (req, res) => {
     tableStatus: "pending" // Add status for tracking
   };
 
-  console.log("Table reservation data:", tableReservation);
   const tableCreated = await Table.create(tableReservation);
-  console.log("Table created:", tableCreated._id);
 
   // Create order with proper fields
   const tableOrderCreation = {
@@ -157,19 +154,16 @@ const createTableOrder = asyncHandler(async (req, res) => {
     totalAmount: totalAmount,
   };
 
-  console.log("Order data being sent:", JSON.stringify(tableOrderCreation, null, 2));
 
   let tableOrderCreated;
   try {
     tableOrderCreated = await Order.create(tableOrderCreation);
-    console.log("Order created successfully:", tableOrderCreated._id);
   } catch (error) {
     console.error("Order creation failed!");
     console.error("Error message:", error.message);
 
     // Delete the table since order creation failed
     await Table.findByIdAndDelete(tableCreated._id);
-    console.log("Rolled back - deleted table:", tableCreated._id);
 
     throw new ApiError(400, `Order creation failed: ${error.message}`);
   }

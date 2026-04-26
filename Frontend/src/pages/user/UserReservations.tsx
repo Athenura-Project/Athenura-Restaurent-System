@@ -41,7 +41,6 @@ const UserReservations = () => {
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [cancelReservationId, setCancelReservationId] = useState<string | null>(null);
 
-  console.log("getUserReservations",reservations)
 
 
   useEffect(() => {

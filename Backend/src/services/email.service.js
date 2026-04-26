@@ -59,12 +59,6 @@ export const emailService = async (
   const sendWithRetry = async (emailData, attempt = 1) => {
     try {
       if (testMode) {
-        console.log('📧 [TEST MODE] Email would be sent:', {
-          to: email,
-          subject: emailData.subject,
-          status,
-          attempt
-        });
         return {
           success: true,
           messageId: `test_${Date.now()}`,
@@ -509,11 +503,6 @@ export const sendEmailVerifyUser = async (
   const sendWithRetry = async (emailData, attempt = 1) => {
     try {
       if (testMode) {
-        console.log("📧 [TEST MODE] Verify email would be sent:", {
-          to: email,
-          verifyLink,
-          attempt,
-        });
 
         return {
           success: true,

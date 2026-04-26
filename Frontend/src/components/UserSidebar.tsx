@@ -44,7 +44,7 @@ export function UserSidebar() {
   return (
     <Sidebar
       collapsible="icon"
-      className="border-r border-orange-200/70 bg-gradient-to-b from-white via-orange-50/30 to-white"
+      className="mt-16 md:mt-20 h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] border-r border-orange-200/70 bg-gradient-to-b from-white via-orange-50/30 to-white backdrop-blur-sm"
     >
       <SidebarHeader>
         {isMobile && (
@@ -63,7 +63,7 @@ export function UserSidebar() {
           </div>
         )}
       </SidebarHeader>
-      <SidebarContent className="pt-4">
+      <SidebarContent className="p-0">
         {!collapsed && !isMobile && (
           <div className="px-3 mb-4">
             <div className="rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-100/70 via-orange-50/70 to-white p-4">
@@ -97,7 +97,7 @@ export function UserSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      
+
       <SidebarFooter className="border-t border-orange-200/70 p-2 bg-white/90">
         <SidebarMenu>
           <SidebarMenuItem>

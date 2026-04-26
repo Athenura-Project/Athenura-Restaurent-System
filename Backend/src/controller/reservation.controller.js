@@ -26,7 +26,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     reservationUserEmail,
   } = req.body;
 
-  console.log("Request Body:", req.body);
 
   // Validate required fields
   if (!tableNo || !startTime || !endTime || !date || !noOfGuests || !name || !phoneNumber) {
@@ -42,8 +41,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
   const startMin = toMinutes(startTime);
   const endMin = toMinutes(endTime);
 
-  console.log("Start Time (minutes):", startMin);
-  console.log("End Time (minutes):", endMin);
 
   // Validate time logic
   if (startMin >= endMin) {
@@ -56,7 +53,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid date format");
   }
 
-  console.log("Parsed Date:", parsedDate);
 
   // Check if table is already booked for this time slot
   const existingBooking = await Table.findOne({
@@ -87,7 +83,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     tableStatus: tableReservationStatus.PENDING,
   };
 
-  console.log("Table Reservation Data:", tableReservation);
 
   const tableCreated = await Table.create(tableReservation);
 
@@ -95,7 +90,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     throw new ApiError(500, "Failed to create table reservation");
   }
 
-  console.log("Table Created:", tableCreated);
 
   // Create main reservation record
   const reservationData = {
@@ -107,7 +101,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     tableId: tableCreated._id,
   };
 
-  console.log("Reservation Data:", reservationData);
 
   const reservation = await Reservation.create(reservationData);
 
@@ -117,7 +110,6 @@ const newTableReservation = asyncHandler(async (req, res) => {
     throw new ApiError(500, "Failed to create reservation");
   }
 
-  console.log("Reservation Created:", reservation);
 
   return res
     .status(201)
@@ -128,34 +120,24 @@ const newTableReservation = asyncHandler(async (req, res) => {
 const availableTableForReservation = asyncHandler(async (req, res) => {
     const { noOfGuests, date, startTime, endTime } = req.body;
 
-    console.log("req.body", req.body)
 
     const parsedDate = new Date(date);
-    console.log("parsedDate", parsedDate)
 
     const range = getTableRange(Number(noOfGuests));
-    console.log("range", range)
     if (!range) throw new ApiError(400, "Invalid guest count");
 
     const possibleTables = getPossibleTables(range);
-    console.log("possibleTables", possibleTables)
 
     const startOfDay = new Date(parsedDate);
     startOfDay.setHours(0, 0, 0, 0);
-    console.log("startOfDay", startOfDay)
 
     const endOfDay = new Date(parsedDate);
     endOfDay.setHours(23, 59, 59, 999);
-    console.log("endOfDay", endOfDay)
 
     const startMin = toMinutes(startTime);
     const endMin = toMinutes(endTime);
-    console.log("startMin", startMin)
-    console.log("endMin", endMin)
 
     if (startMin > endMin) {
-        console.log("startTime", startTime)
-        console.log("endMin", endMin)
         throw new ApiError(400, "Invalid time range");
     }
 
@@ -181,13 +163,10 @@ const availableTableForReservation = asyncHandler(async (req, res) => {
         ]
     });
 
-    console.log("bookedTables", bookedTables)
 
     const bookedSet = new Set(bookedTables.map((b) => b.tableNumber));
-    console.log("bookedSet", bookedSet)
 
     const freeTables = possibleTables.filter((t) => !bookedSet.has(t));
-    console.log("freeTables", freeTables)
 
     return res.status(200).json(
         new ApiResponse(200, { freeTables }, "Available tables fetched")
@@ -255,7 +234,6 @@ const getUserReservations = asyncHandler(async (req, res) => {
     .populate("tableId")
     .sort({ createdAt: -1 }); // Using createdAt since Reservation doesn't have date/startTimeInMinutes
 
-  console.log("reservations", reservations);
 
   // Transform data to include table details
   const formattedReservations = reservations.map(reservation => ({
@@ -268,7 +246,6 @@ const getUserReservations = asyncHandler(async (req, res) => {
     status: reservation.tableId?.tableStatus
   }));
 
-  console.log("formattedReservations",reservations)
 
   return res.status(200).json(
     new ApiResponse(200, reservations, "User reservations fetched successfully")

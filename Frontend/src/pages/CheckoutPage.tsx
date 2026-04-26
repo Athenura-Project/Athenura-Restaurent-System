@@ -90,7 +90,6 @@ const CheckoutPage = () => {
         refreshUser?.(),
         refreshOrders?.()
       ]);
-      console.log("All data refreshed successfully");
     } catch (error) {
       console.error("Error refreshing data:", error);
     } finally {
@@ -289,7 +288,6 @@ const CheckoutPage = () => {
           noOfGuests: noOfGuests,
         };
 
-        console.log("Placing table order with data:", tableOrderData);
 
         const newOrder = await addTableOrder(tableOrderData);
 
@@ -348,7 +346,6 @@ const CheckoutPage = () => {
           description: `Order #${order.id}`,
           order_id: payment,
           handler: async function (response: any) {
-            console.log("Payment successful:", response);
             setLoading(false);
             showSuccessAndRedirect(order.id, "delivery");
           },

@@ -137,7 +137,7 @@ const Footer = () => {
             {[
               { icon: MapPin, text: "123 Flavor Street, Bandra West, Mumbai 400050" },
               { icon: Phone, text: "+91 98765 43210" },
-              { icon: Mail, text: "hello@athenura.in" },
+              { icon: Mail, text: "official@athenura.in" },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-start gap-3">
                 <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center shrink-0 mt-0.5">

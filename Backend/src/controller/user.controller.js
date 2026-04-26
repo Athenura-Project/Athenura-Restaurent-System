@@ -81,10 +81,7 @@ const registerUser = asyncHandler(async(req,res)=>{
 
           await user.save({ validateBeforeSave : false })
 
-          console.log(`${verifyEmailURi}/verify-email?token=${unHashedToken}`);
-
-        //  await sendEmailVerifyUser(user.email, user.fullName, unHashedToken)
-
+          await sendEmailVerifyUser(user.email, user.fullName, unHashedToken)
 
       await removeRefreshTokenAndPassword(user._id)
 
@@ -147,8 +144,6 @@ const logoutUser = asyncHandler(async(req,res)=>{
 
 const updateAccountDetails = asyncHandler(async (req, res) => {
   const { fullName, phoneNumber } = req.body;
-
-  console.log(req.body)
 
   if (!fullName && !phoneNumber) {
     throw new ApiError(400, "FullName or PhoneNumber is required");
@@ -279,11 +274,12 @@ const verifyEmail = asyncHandler(async (req, res) => {
     new ApiResponse(200, {}, "Email verified successfully")
   );
 });
+
+
+
 const allUsers = asyncHandler(async(req,res)=>{
 
     const users = await User.find().populate()
-
-    console.log(users)
 
   return res.status(200).json(new ApiResponse(200, { users } , "all Users fetch successfully"))
 })
@@ -333,8 +329,6 @@ const  newUserAddress = asyncHandler(async(req,res)=>{
         label: label || "Home",
         isDefault: false
     }
-
-    console.log("Adding address:", addData)
 
     const user = await User.findById(req.user._id);
 

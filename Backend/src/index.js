@@ -8,9 +8,7 @@ const port = PORT || 5002
 connectDB()
   .then(()=>{
       app.listen(port, () => {
-          console.log(`⚙️  Server runing on ${port} `)
       })
   })
     .catch((error) =>{
-        console.log(`${error.message}`)
   })

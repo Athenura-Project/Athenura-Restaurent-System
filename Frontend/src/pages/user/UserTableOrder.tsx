@@ -118,7 +118,6 @@ const UserTableOrder = () => {
 
       const availableTableNumbers = response?.data?.data?.freeTables || response?.data?.freeTables || [];
 
-      console.log("Available table numbers:", availableTableNumbers);
 
       if (Array.isArray(availableTableNumbers) && availableTableNumbers.length > 0) {
         const tables: AvailableTable[] = availableTableNumbers.map((tableNo) => ({

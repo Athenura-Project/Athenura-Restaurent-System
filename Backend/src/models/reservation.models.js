@@ -40,8 +40,6 @@ const reservationSchema = new mongoose.Schema(
 
 // Fixed indexes
 reservationSchema.index({ userId: 1, createdAt: -1 });
-reservationSchema.index({ userEmail: 1 });
-reservationSchema.index({ tableId: 1 });
 
 // Virtual for table details
 reservationSchema.virtual('tableDetails', {

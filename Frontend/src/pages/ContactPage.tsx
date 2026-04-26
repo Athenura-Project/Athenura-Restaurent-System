@@ -63,8 +63,8 @@ const socialLinks = [
 
 const contactInfo = [
   { icon: MapPin, label: "Visit Us", value: "123 Flavor Street, Bandra West, Mumbai 400050", href: "https://maps.google.com" },
-  { icon: Phone, label: "Call Us", value: "+91 98765 43210", href: "tel:+919876543210" },
-  { icon: Mail, label: "Email Us", value: "hello@athenura.in", href: "mailto:hello@athenura.in" },
+  { icon: Phone, label: "Call Us", value: "+91 98765 43210", href: "tel:+91+91 98350 51934" },
+  { icon: Mail, label: "Email Us", value: "official@athenura.in", href: "mailto:official@athenura.in" },
   { icon: Clock, label: "Opening Hours", value: "Mon – Sun: 11:00 AM – 11:00 PM", href: null },
 ];
 
@@ -201,7 +201,7 @@ const ContactPage = () => {
                 For immediate help, call or WhatsApp us. We respond within{" "}
                 <span className="font-semibold text-foreground">2–4 hours</span> during business hours.
               </p>
-              <a href="tel:+919876543210" className="mt-4 inline-flex items-center gap-2 font-body text-sm font-semibold text-primary hover:underline">
+              <a href="tel:+91+91 98350 51934" className="mt-4 inline-flex items-center gap-2 font-body text-sm font-semibold text-primary hover:underline">
                 <Phone className="w-4 h-4" /> +91 98765 43210
               </a>
             </div>

@@ -88,10 +88,8 @@ const UserOrders = () => {
     setIsRefreshing(false);
   }, [user, getOnlineOrders, getTableOrders]);
 
-  console.log("UserTableOrders", userTableOrders)
 
   userTableOrders.map((item)=>{
-        console.log(item)
   })
 
   // Initial load only - runs once
@@ -105,7 +103,6 @@ const UserOrders = () => {
   // Listen only for specific events that require refresh (user actions)
   useEffect(() => {
     const handleOrderUpdate = () => {
-      console.log("Order update event, refreshing...");
       refreshAllOrders();
     };
 
