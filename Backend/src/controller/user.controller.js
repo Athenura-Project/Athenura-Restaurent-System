@@ -98,13 +98,12 @@ const loginUser = asyncHandler(async(req,res)=>{
 
     const user = await User.findOne({email})
 
+    if(!user) {
+      throw new ApiError(401, "User can't exist with this email")
+    }
 
     if(!user.isEmailVerified){
       throw new ApiError(401, "User can't login beacuse user didn't verify")
-    }
-
-    if(!user) {
-      throw new ApiError(401, "User can't exist with this email")
     }
 
   const passwordValid = await user.isPasswordCorrect(password)
@@ -115,13 +114,13 @@ const loginUser = asyncHandler(async(req,res)=>{
 
   const { refreshToken, accessToken } = await generateAccessRefreshToken(user._id)
 
-  await User.findById(user._id).select("-password -refreshToken")
+  const loggedInUser = await User.findById(user._id).select("-password -refreshToken")
 
   return res
   .status(200)
   .cookie("accessToken" , accessToken, option)
   .cookie("refreshToken" , refreshToken, option)
-  .json(new ApiResponse(200, user , `${user.role} logged in successfully`))
+  .json(new ApiResponse(200, { user: loggedInUser, accessToken, refreshToken } , `${loggedInUser.role} logged in successfully`))
 })
 
 const logoutUser = asyncHandler(async(req,res)=>{
